@@ -49,10 +49,17 @@ $n\ge2$. Put $C_j=\bigcap_{i=1}^j D_{A_i}$. If $\Prob(C_n)>0$, then
 \]
 \end{theorem}
 
-This proves Conjecture~1 of Goldman~\cite[eq.~(5)]{Goldman}.
+Equivalently, under the law conditioned on $C_{n-1}$, the indicators
+of $D_A$ and $D_{A_n}$ have nonpositive covariance. The distinction
+between a point and a block matters here. Conditioning on the absence
+of a specified point preserves the determinantal property. Conditioning
+on the absence of \emph{some} point of a block need not do so
+\cite[Example~1]{GoldmanCS}.
+
+Theorem~\ref{thm:main} proves Conjecture~1 of Goldman~\cite[eq.~(5)]{Goldman}.
 Goldman also studied the cases $n=2,3$ over the reals
 in~\cite{GoldmanCS}. The conjecture concerns a projection process
-given by a complex $N\times p$ matrix $Z$ with $Z^*Z=I_p$. The
+given by a complex $N\times p$ matrix $Z$ with $1<p<N$ and $Z^*Z=I_p$. The
 probability of a $p$-set $T$ is $|\det Z_T|^2$, where $Z_T$
 consists of the rows indexed by $T$. For diagonal $D$ with entries
 $d_i$, Cauchy--Binet gives
@@ -63,11 +70,13 @@ $d_i$, Cauchy--Binet gives
 Comparison of the coefficients of $\prod_{i\in S}d_i$ gives
 \eqref{eq:inclusion} for $K=ZZ^*$.
 
-The main step is a comparison of logarithmic derivatives. Adding an
-incompleteness condition decreases these derivatives, which increases
-the conditional probability of including an outside point. We first
-prove the comparison on a larger matrix domain. We then apply it
-successively to the points of $A$.
+We keep the original kernel and express the probability of the
+conditioning event as an alternating sum of minors. For a point $x$
+outside the blocks, the conditional inclusion probability is $K_{xx}$
+minus a logarithmic derivative of this sum in a direction determined
+by column $x$ (Section~5). We show that adding a block can only
+decrease the derivative. The key is to control the change in a mixed
+second derivative as we remove one coordinate at a time from a minor.
 
 \section{Alternating sums of principal minors}
 
@@ -125,8 +134,12 @@ Fix a family $\calB$ and a set $R$ disjoint from its blocks. Define
  F_R(K)=\sum_{\calJ\subseteq\calB}(-1)^{|\calJ|}
        \det K\bigl[R\cup\textstyle\bigcup\calJ\bigr].
 \]
-Thus each minor contains the coordinates of $R$, and
-$F_\varnothing=q_{\calB}$. Write a matrix with $R$ first as
+For a process satisfying \eqref{eq:inclusion}, $F_R$ is the probability
+that all of $R$ is present and every block of $\calB$ is incomplete.
+In particular $F_\varnothing=q_{\calB}$. For nonempty $R$, adding it as a new block
+replaces $q_{\calB}$ by $q_{\calB}-F_R$. To compare these polynomials
+we will pass from $F_R$ to $F_\varnothing$ by dropping the requirement
+that a given coordinate be present, one coordinate at a time. Write a matrix with $R$ first as
 \[
  K=\begin{pmatrix}A&X\\X^*&B\end{pmatrix},
  \qquad C=B-X^*A^{-1}X
@@ -208,7 +221,10 @@ in the $j$th diagonal entry gives the polynomial identity
 Consequently $c=g_F(e)=f/F>0$ and
 $\lambda_F(u,e)=c\,d_u$, proving $d_u\ge0$.
 
-We show that for \emph{every} $p>1$ the polynomial $F+t f$
+To bound $\lambda_F$ from above using \eqref{eq:mix}, we want
+its coefficient $1-p$ to be negative. This explains why we go
+beyond convex combinations. We show that for \emph{every} $p>1$
+the polynomial $F+t f$
 satisfies the Rayleigh inequalities at $K$ for
 \[
  s=p/c,\qquad t=s/(1-cs).
@@ -332,7 +348,9 @@ and divide by $q_{\calJ}(K)$ to obtain
 Taking $\calJ=\calB$ and $\calJ=\calB'$ gives
 $\Prob(x\in\phi\mid C_n)\ge\Prob(x\in\phi\mid C_{n-1})$.
 
-If $\Prob(A\subseteq\phi\mid C_{n-1})=0$, the theorem is immediate.
+We now condition on the \emph{presence} of successive points, as in
+\cite[Proposition~1]{GoldmanCS}. If
+$\Prob(A\subseteq\phi\mid C_{n-1})=0$, the theorem is immediate.
 Otherwise order the points of $A$ arbitrarily. For each prefix $S$
 of this order, $\Prob(S\subseteq\phi,C_{n-1})>0$. Conditional on
 $S\subseteq\phi$, the remaining process still satisfies
